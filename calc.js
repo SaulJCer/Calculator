@@ -3,6 +3,7 @@
 const number1 = document.querySelector('#firstNumber');
 const number2 = document.querySelector('#secondNumber');
 const operator = document.querySelector('#operator');
+const endResult = document.querySelector('#endResult');
 
 // user inputs
 const operatorOption = document.querySelector('#operatorSelector');
@@ -12,19 +13,34 @@ const userInput2 = document.querySelector("#userSecondNumber")
 // buttons for users numbers
 const number1Button = document.querySelector('#firstNumberButton');
 const number2Button = document.querySelector('#secondNumberButton');
-
+const doOperationButton = document.querySelector("#doOperationButton");
 
 // event listners for user inputs
 number1Button.addEventListener("click", () => {
-    number1.textContent = userInput1.value;
+    tempUserValue = parseInt(userInput1.value);
+    if (isNaN(tempUserValue)) {
+        return alert("Enter a number. Try again");
+    } 
+    number1.textContent = tempUserValue;
+    userInput1.value = '';
+    
 })
 
 number2Button.addEventListener("click", () => {
-    number2.textContent = userInput2.value;
+    tempUserValue = parseInt(userInput2.value);
+    if (isNaN(tempUserValue)) {
+        return alert("Enter a number. Try again");
+    } 
+    number2.textContent = tempUserValue;
+    userInput2.value = '';
 })
 
 operatorOption.addEventListener("change", () => {
     operator.textContent = operatorOption.value;
+})
+
+doOperationButton.addEventListener("click", () => {
+
 })
 
 
