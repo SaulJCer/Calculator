@@ -10,19 +10,26 @@
     <h1>Calulator</h1>
     
     <div>
-        <input type="Enter First number">
-        <button>First Number</button>
+        <input id="userFirstNumber" type="Enter First number">
+        <button id="firstNumberButton">First Number</button>
     </div>
-    <select name="" id="">
+    <select name="OperationSelection" id="operatorSelector">
+        <option value=" "></option>
         <option value="+">+</option>
         <option value="-">-</option>
         <option value="*">*</option>
         <option value="/">/</option>
     </select>
-    <button></button>
+    
     <div>
-        <input type="Enter Second number">
-        <button>Second Number</button>
+        <input id="userSecondNumber" type="Enter Second number">
+        <button id="secondNumberButton">Second Number</button>
+    </div>
+
+    <div>
+        <div id="firstNumber">___</div>
+        <div id="operator"></div>
+        <div id="secondNumber"></div>
     </div>
     
     <button>=</button>
