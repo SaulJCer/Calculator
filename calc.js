@@ -37,10 +37,17 @@ number2Button.addEventListener("click", () => {
 
 operatorOption.addEventListener("change", () => {
     operator.textContent = operatorOption.value;
+    console.log(operator.textContent);
 })
 
 doOperationButton.addEventListener("click", () => {
-
+    let tempOperation = operator.textContent;
+    console.log(tempOperation);
+    let tempNumber1 = parseInt(number1.textContent);
+    let tempNumber2 = parseInt(number2.textContent);
+    let operationSummary = `${tempNumber1} ${tempOperation} ${tempNumber2}`;
+    console.log(operationSummary);
+    endResult.textContent = doOperation(tempOperation, tempNumber1, tempNumber2);
 })
 
 
