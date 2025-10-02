@@ -7,35 +7,23 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Calulator</h1>
+    <h1>Calculator</h1>
     
     <div>
-        <input id="userFirstNumber" type="Enter First number">
-        <button id="firstNumberButton">First Number</button>
+        <input type="text" name="" id="calculatorDisplay">
     </div>
-    <select name="OperationSelection" id="operatorSelector">
-        <option value=" "></option>
-        <option value="+">+</option>
-        <option value="-">-</option>
-        <option value="*">*</option>
-        <option value="/">/</option>
-    </select>
+    <div class="operationButtons">
+        <button id="divideBtn">&divide</button>
+        <button id="multiplyBtn">X</button>
+        <button id="subtractBtn">-</button>
+        <button id="addBtn">+</button>
+        <button id="resultBtn">=</button>
+    </div>
     
-    <div>
-        <input id="userSecondNumber" type="Enter Second number">
-        <button id="secondNumberButton">Second Number</button>
-    </div>
+    <div id="previousOperations"></div>
 
-    <div>
-        <div id="firstNumber">___</div>
-        <div id="operator"></div>
-        <div id="secondNumber"></div>
-    </div>
-    
-    <div>
-        <button id="doOperationButton">=</button>
-        <div id="endResult">___</div>
-    </div>
+
+
     <script src="calc.js"></script>
 </body>
 </html>
