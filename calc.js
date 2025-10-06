@@ -42,14 +42,18 @@ calculatorDisplay.addEventListener('click', () => {
 })
 
 function updateCalculatorValues (operationClicked) {
-    currentOperation = operationClicked;
-    if (doAnotherOperation) {
+   if(calculatorDisplay.value == number1) {
+    alert
+   }
+   if (doAnotherOperation) {
         number2 = calculatorDisplay.value;
         number1 = doOperation(currentOperation, number1, number2);
         console.log(number1);
+        console.log(number2);
         calculatorDisplay.value = number1; 
+        currentOperation = operationClicked;
     }
-        else {
+    else {
         number1 = calculatorDisplay.value; 
         calculatorDisplay.value = '';
         currentOperation = operationClicked;
@@ -68,6 +72,7 @@ divideButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '') {
         return alert('please enter a value');
     }
+    
     updateCalculatorValues('/');
     changeButtonClicked(divideButton);
 
