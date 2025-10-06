@@ -1,3 +1,7 @@
 #calculatorDisplay {
     border: 2px solid;
 }
+
+.calculatorButtons {
+    background-color: lightgray;
+}

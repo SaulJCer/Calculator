@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,11 +13,15 @@
         <input type="text" name="" id="calculatorDisplay">
     </div>
     <div class="operationButtons">
-        <button id="divideBtn">&divide</button>
-        <button id="multiplyBtn">X</button>
-        <button id="subtractBtn">-</button>
-        <button id="addBtn">+</button>
-        <button id="resultBtn">=</button>
+        <button id="divideBtn" class="calculatorButtons">&divide</button>
+        <button id="multiplyBtn" class="calculatorButtons">X</button>
+        <button id="subtractBtn" class="calculatorButtons">-</button>
+        <button id="addBtn" class="calculatorButtons">+</button>
+        <button id="resultBtn" class="calculatorButtons">=</button>
+        
+    </div>
+    <div>
+        <button id="clearButton">Clear</button>
     </div>
     
     <div id="previousOperations"></div>

@@ -10,6 +10,8 @@ let number1;
 let number2;
 let currentOperation;
 
+
+
 // Think about using and array that will have set places for
 // values such as [operation, firstNum, secondNum];
 
@@ -17,12 +19,21 @@ let currentOperation;
 const calculatorDisplay = document.querySelector('#calculatorDisplay');
 
 // refernces to operations buttons
+const allButtons = document.querySelectorAll('.calculatorButtons')
 const divideButton = document.querySelector("#divideBtn");
 const multiplyButton = document.querySelector("#multiplyBtn");
-const subtractButton = document.querySelector("subtractBtn");
+const subtractButton = document.querySelector("#subtractBtn");
 const addButton = document.querySelector("#addBtn");
 const resultButton = document.querySelector('#resultBtn');
+
+const clearButton = document.querySelector('#clearButton');
+
+// using result button is a place holder, so when it changes when it refernces currentButtonClicked it will ot give and error.;
+let currentButtonClicked = resultButton;
 // button event listners
+
+;
+
 
 
 calculatorDisplay.addEventListener('click', () => {
@@ -31,8 +42,10 @@ calculatorDisplay.addEventListener('click', () => {
 })
 
 divideButton.addEventListener("click", () => {
+    currentButtonClicked.style.backgroundColor = "lightgray";
+    divideButton.style.backgroundColor = "#90D5FF";
+    currentButtonClicked = divideButton;
     if (doAnotherOperation) {
-        console.log("we run this");
         number2 = calculatorDisplay.value;
         number1 = doOperation(currentOperation, number1, number2);
         console.log(number1);
@@ -47,7 +60,30 @@ divideButton.addEventListener("click", () => {
     }
 
 })
+
+multiplyButton.addEventListener("click", () => {
+    currentButtonClicked.style.backgroundColor = "lightgray";
+    multiplyButton.style.backgroundColor = "#90D5FF";
+    currentButtonClicked = multiplyButton;
+})
+
+addButton.addEventListener("click", () => {
+    currentButtonClicked.style.backgroundColor = "lightgray";
+    addButton.style.backgroundColor = "#90D5FF";
+    currentButtonClicked = addButton;
+})
+
+subtractButton.addEventListener("click", () => {
+    currentButtonClicked.style.backgroundColor = "lightgray";
+    subtractButton.style.backgroundColor = "#90D5FF";
+    currentButtonClicked = subtractButton;
+})
+
+
 resultButton.addEventListener("click", () => {
+    currentButtonClicked.style.backgroundColor = "lightgray";
+    resultButton.style.backgroundColor = "#90D5FF";
+    currentButtonClicked = resultButton;
     number2 = calculatorDisplay.value;
     calculatorDisplay.value = doOperation(currentOperation, number1, number2);
 })
