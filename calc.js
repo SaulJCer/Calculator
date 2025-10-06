@@ -41,49 +41,66 @@ calculatorDisplay.addEventListener('click', () => {
     calculatorDisplay.value = '';
 })
 
-divideButton.addEventListener("click", () => {
-    currentButtonClicked.style.backgroundColor = "lightgray";
-    divideButton.style.backgroundColor = "#90D5FF";
-    currentButtonClicked = divideButton;
+function updateCalculatorValues (operationClicked) {
+    currentOperation = operationClicked;
     if (doAnotherOperation) {
         number2 = calculatorDisplay.value;
         number1 = doOperation(currentOperation, number1, number2);
         console.log(number1);
         calculatorDisplay.value = number1; 
-        
     }
-    else {
+        else {
         number1 = calculatorDisplay.value; 
         calculatorDisplay.value = '';
-        currentOperation = '/';
+        currentOperation = operationClicked;
         doAnotherOperation = true;
     }
+
+}
+
+function changeButtonClicked(clickedButton) {
+    currentButtonClicked.style.backgroundColor = "lightgray";
+    clickedButton.style.backgroundColor = "#90D5FF";
+    currentButtonClicked = clickedButton;
+}
+
+divideButton.addEventListener("click", () => {
+    if (calculatorDisplay.value === '') {
+        return alert('please enter a value');
+    }
+    updateCalculatorValues('/');
+    changeButtonClicked(divideButton);
 
 })
 
 multiplyButton.addEventListener("click", () => {
-    currentButtonClicked.style.backgroundColor = "lightgray";
-    multiplyButton.style.backgroundColor = "#90D5FF";
-    currentButtonClicked = multiplyButton;
+    if (calculatorDisplay.value === '') {
+        return alert('please enter a value');
+    }
+    updateCalculatorValues('*');
+    changeButtonClicked(multiplyButton);
 })
 
 addButton.addEventListener("click", () => {
-    currentButtonClicked.style.backgroundColor = "lightgray";
-    addButton.style.backgroundColor = "#90D5FF";
-    currentButtonClicked = addButton;
+    if (calculatorDisplay.value === '') {
+        return alert('please enter a value');
+    }
+    updateCalculatorValues("+");
+    changeButtonClicked(addButton);
 })
 
 subtractButton.addEventListener("click", () => {
-    currentButtonClicked.style.backgroundColor = "lightgray";
-    subtractButton.style.backgroundColor = "#90D5FF";
-    currentButtonClicked = subtractButton;
+    if (calculatorDisplay.value === '') {
+        return alert('please enter a value');
+    }
+    updateCalculatorValues('-');
+    changeButtonClicked(subtractButton);
 })
 
 
 resultButton.addEventListener("click", () => {
-    currentButtonClicked.style.backgroundColor = "lightgray";
-    resultButton.style.backgroundColor = "#90D5FF";
-    currentButtonClicked = resultButton;
+    changeButtonClicked(resultButton);
+
     number2 = calculatorDisplay.value;
     calculatorDisplay.value = doOperation(currentOperation, number1, number2);
 })
@@ -102,18 +119,26 @@ resultButton.addEventListener("click", () => {
 // Calculator Functions
 
 function add(num1, num2) {
+    num1 = parseInt(num1);
+    num2 = parseInt(num2);
     return (num1 + num2);
 };
 
 function subtract(num1, num2) {
+    num1 = parseInt(num1);
+    num2 = parseInt(num2);
     return (num1 - num2);
 };
 
 function multiply(num1, num2) {
+    num1 = parseInt(num1);
+    num2 = parseInt(num2);
     return (num1 * num2);
 };
 
 function divide(num1, num2) {
+    num1 = parseInt(num1);
+    num2 = parseInt(num2);
     return (num1 / num2);
 };
 
