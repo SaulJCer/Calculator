@@ -10,6 +10,7 @@ let number1;
 let number2;
 let currentOperation;
 
+let didUserInputANumber = true;
 
 
 // Think about using and array that will have set places for
@@ -34,22 +35,26 @@ let currentButtonClicked = resultButton;
 
 ;
 
-
+calculatorDisplay.addEventListener('input', () => {
+    didUserInputANumber = false;
+     console.log('event activated')
+})
 
 calculatorDisplay.addEventListener('click', () => {
     // clears display so user can put next value 
     calculatorDisplay.value = '';
+   
 })
 
 function updateCalculatorValues (operationClicked) {
-   if(calculatorDisplay.value == number1) {
-    alert
+   if(didUserInputANumber) {
+        console.log(didUserInputANumber);
+        return alert('enter a number, even if its the same number');
    }
    if (doAnotherOperation) {
         number2 = calculatorDisplay.value;
+        console.log(`${number1} ${currentOperation} ${number2}`)
         number1 = doOperation(currentOperation, number1, number2);
-        console.log(number1);
-        console.log(number2);
         calculatorDisplay.value = number1; 
         currentOperation = operationClicked;
     }
@@ -59,7 +64,7 @@ function updateCalculatorValues (operationClicked) {
         currentOperation = operationClicked;
         doAnotherOperation = true;
     }
-
+    didUserInputANumber = true;
 }
 
 function changeButtonClicked(clickedButton) {
@@ -67,6 +72,8 @@ function changeButtonClicked(clickedButton) {
     clickedButton.style.backgroundColor = "#90D5FF";
     currentButtonClicked = clickedButton;
 }
+
+
 
 divideButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '') {
