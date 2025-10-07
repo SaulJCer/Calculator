@@ -6,9 +6,10 @@ let doAnotherOperation = false;
 
 const operationValues = []
 
-let number1;
-let number2;
-let currentOperation;
+let number1 = "";
+let number2 = "";
+let currentOperation = '';
+let lastOperation = ""; // this is for the case when they press the equal button again after entering a number
 
 let didUserInputANumber = true;
 
@@ -19,13 +20,16 @@ let didUserInputANumber = true;
 
 const calculatorDisplay = document.querySelector('#calculatorDisplay');
 
+
+
 // refernces to operations buttons
-const allButtons = document.querySelectorAll('.calculatorButtons')
+
 const divideButton = document.querySelector("#divideBtn");
 const multiplyButton = document.querySelector("#multiplyBtn");
 const subtractButton = document.querySelector("#subtractBtn");
 const addButton = document.querySelector("#addBtn");
 const resultButton = document.querySelector('#resultBtn');
+const allButtons = [divideButton, multiplyButton, subtractButton, addButton, resultButton];
 
 const clearButton = document.querySelector('#clearButton');
 
@@ -76,7 +80,10 @@ function changeButtonClicked(clickedButton) {
 
 
 divideButton.addEventListener("click", () => {
-    if (calculatorDisplay.value === '') {
+    if (number1 === "") {
+        return;
+    }
+    if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
     
@@ -86,7 +93,7 @@ divideButton.addEventListener("click", () => {
 })
 
 multiplyButton.addEventListener("click", () => {
-    if (calculatorDisplay.value === '') {
+    if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
     updateCalculatorValues('*');
@@ -94,7 +101,7 @@ multiplyButton.addEventListener("click", () => {
 })
 
 addButton.addEventListener("click", () => {
-    if (calculatorDisplay.value === '') {
+    if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
     updateCalculatorValues("+");
@@ -102,7 +109,7 @@ addButton.addEventListener("click", () => {
 })
 
 subtractButton.addEventListener("click", () => {
-    if (calculatorDisplay.value === '') {
+    if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
     updateCalculatorValues('-');
@@ -111,10 +118,31 @@ subtractButton.addEventListener("click", () => {
 
 
 resultButton.addEventListener("click", () => {
+    if (currentOperation === '') {
+        currentOperation = lastOperation;
+    }
+    if (calculatorDisplay.value === '') {
+        return alert('please enter a value');
+    }
+    if( (number1 === "") || (number2 === "") && (calculatorDisplay.value === '') || (currentOperation === '') ) {
+        return alert('Make sure to add numbers for the operation');
+    }
     changeButtonClicked(resultButton);
+    updateCalculatorValues(currentOperation);
+    lastOperation = currentOperation;
+    currentOperation = '';
+})
 
-    number2 = calculatorDisplay.value;
-    calculatorDisplay.value = doOperation(currentOperation, number1, number2);
+clearButton.addEventListener("click", () => {
+    number1 = "";
+    number2 = "";
+    currentOperation = '';
+    lastOperation = "";
+    calculatorDisplay.value = '';
+    for (button in allButtons) {
+        allButtons[button].style.backgroundColor = "lightgrey";
+    }
+
 })
 
 // event listners for user inputs
