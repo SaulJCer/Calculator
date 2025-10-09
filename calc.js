@@ -4,12 +4,12 @@ let pastResults = [];
 
 let doAnotherOperation = false;
 
-const operationValues = []
+const operationValues = [];
 
 let number1 = "";
 let number2 = "";
 let currentOperation = '';
-let lastOperation = ""; // this is for the case when they press the equal button again after entering a number
+let lastOperation; // this is for the case when they press the equal button again after entering a number
 
 let didUserInputANumber = true;
 
@@ -41,7 +41,7 @@ let currentButtonClicked = resultButton;
 
 calculatorDisplay.addEventListener('input', () => {
     didUserInputANumber = false;
-     console.log('event activated')
+    //  console.log('event activated')
 })
 
 calculatorDisplay.addEventListener('click', () => {
@@ -50,11 +50,13 @@ calculatorDisplay.addEventListener('click', () => {
    
 })
 
-function updateCalculatorValues (operationClicked) {
+function updateCalculatorValues (operationClicked, operationButton) {
    if(didUserInputANumber) {
         console.log(didUserInputANumber);
         return alert('enter a number, even if its the same number');
    }
+
+//    currentOperation = operationClicked;
    if (doAnotherOperation) {
         number2 = calculatorDisplay.value;
         console.log(`${number1} ${currentOperation} ${number2}`)
@@ -68,6 +70,7 @@ function updateCalculatorValues (operationClicked) {
         currentOperation = operationClicked;
         doAnotherOperation = true;
     }
+    changeButtonClicked(operationButton);
     didUserInputANumber = true;
 }
 
@@ -80,15 +83,11 @@ function changeButtonClicked(clickedButton) {
 
 
 divideButton.addEventListener("click", () => {
-    if (number1 === "") {
-        return;
-    }
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
+    updateCalculatorValues('/', divideButton);
     
-    updateCalculatorValues('/');
-    changeButtonClicked(divideButton);
 
 })
 
@@ -96,24 +95,22 @@ multiplyButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
-    updateCalculatorValues('*');
-    changeButtonClicked(multiplyButton);
+    updateCalculatorValues('*', multiplyButton);
+    // changeButtonClicked(multiplyButton);
 })
 
 addButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
-    updateCalculatorValues("+");
-    changeButtonClicked(addButton);
+    updateCalculatorValues("+", addButton);
 })
 
 subtractButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
-    updateCalculatorValues('-');
-    changeButtonClicked(subtractButton);
+    updateCalculatorValues('-', subtractButton);
 })
 
 
@@ -127,10 +124,12 @@ resultButton.addEventListener("click", () => {
     if( (number1 === "") || (number2 === "") && (calculatorDisplay.value === '') || (currentOperation === '') ) {
         return alert('Make sure to add numbers for the operation');
     }
-    changeButtonClicked(resultButton);
-    updateCalculatorValues(currentOperation);
+    updateCalculatorValues(currentOperation, resultButton);
     lastOperation = currentOperation;
+    didUserInputANumber = false;
     currentOperation = '';
+    doAnotherOperation = true;
+    number2 = "";
 })
 
 clearButton.addEventListener("click", () => {
@@ -138,6 +137,8 @@ clearButton.addEventListener("click", () => {
     number2 = "";
     currentOperation = '';
     lastOperation = "";
+    didUserInputANumber = true;
+    // doAnotherOperation = false;
     calculatorDisplay.value = '';
     for (button in allButtons) {
         allButtons[button].style.backgroundColor = "lightgrey";

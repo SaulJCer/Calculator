@@ -6,24 +6,24 @@
     <title>Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="calculatorContainer">
     <h1>Calculator</h1>
-    
-    <div>
-        <input type="text" name="" id="calculatorDisplay">
+    <div class="calc-box">
+        <div>
+            <input type="text" name="" id="calculatorDisplay">
+        </div>
+        <div class="operationButtons">
+            <button id="divideBtn" class="calculatorButtons">&divide</button>
+            <button id="multiplyBtn" class="calculatorButtons">X</button>
+            <button id="subtractBtn" class="calculatorButtons">-</button>
+            <button id="addBtn" class="calculatorButtons">+</button>
+            <button id="resultBtn" class="calculatorButtons">=</button>
+            
+        </div>
+        <div>
+            <button id="clearButton">Clear</button>
+        </div>
     </div>
-    <div class="operationButtons">
-        <button id="divideBtn" class="calculatorButtons">&divide</button>
-        <button id="multiplyBtn" class="calculatorButtons">X</button>
-        <button id="subtractBtn" class="calculatorButtons">-</button>
-        <button id="addBtn" class="calculatorButtons">+</button>
-        <button id="resultBtn" class="calculatorButtons">=</button>
-        
-    </div>
-    <div>
-        <button id="clearButton">Clear</button>
-    </div>
-    
     <div id="previousOperations"></div>
 
 
