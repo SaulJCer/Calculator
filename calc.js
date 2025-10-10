@@ -33,6 +33,80 @@ const allButtons = [divideButton, multiplyButton, subtractButton, addButton, res
 
 const clearButton = document.querySelector('#clearButton');
 
+
+// number buttons
+const number0Button = document.querySelector('#number0');
+const number1Button = document.querySelector('#number1');
+const number2Button = document.querySelector('#number2');
+const number3Button = document.querySelector('#number3');
+const number4Button = document.querySelector('#number4');
+const number5Button = document.querySelector('#number5');
+const number6Button = document.querySelector('#number6');
+const number7Button = document.querySelector('#number7');
+const number8Button = document.querySelector('#number8');
+const number9Button = document.querySelector('#number9');
+
+number0Button.addEventListener('click', () => {
+    if (calculatorDisplay === number1) {
+        calculatorDisplay = '';
+    }
+    
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}0`);
+    didUserInputANumber = false;
+
+})
+number1Button.addEventListener('click', () => {
+    if (calculatorDisplay === number1) {
+        calculatorDisplay = '';
+    }
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}1`);
+    didUserInputANumber = false;
+
+})
+
+
+number2Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}2`);
+    didUserInputANumber = false;
+})
+
+number3Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}3`);
+    didUserInputANumber = false;
+})
+
+number4Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}4`);
+    didUserInputANumber = false;
+})
+
+number5Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}5`);
+    didUserInputANumber = false;
+})
+
+number6Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}6`);
+    didUserInputANumber = false;
+})
+number7Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}7`);
+    didUserInputANumber = false;
+})
+number8Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}8`);
+    didUserInputANumber = false;
+})
+
+number9Button.addEventListener('click', () => {
+    calculatorDisplay.value = parseInt(`${calculatorDisplay.value}9`);
+    didUserInputANumber = false;
+})
+
+
+
+
+
 // using result button is a place holder, so when it changes when it refernces currentButtonClicked it will ot give and error.;
 let currentButtonClicked = resultButton;
 // button event listners
@@ -63,6 +137,7 @@ function updateCalculatorValues (operationClicked, operationButton) {
         number1 = doOperation(currentOperation, number1, number2);
         calculatorDisplay.value = number1; 
         currentOperation = operationClicked;
+        console.log(currentOperation);
     }
     else {
         number1 = calculatorDisplay.value; 
@@ -157,6 +232,8 @@ clearButton.addEventListener("click", () => {
     }
 
 })
+
+
 
 // event listners for user inputs
 // operatorOption.addEventListener("change", () => {
