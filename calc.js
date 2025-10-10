@@ -86,6 +86,9 @@ divideButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
+    if (currentOperation === '' && doAnotherOperation) {
+        currentOperation = '/';
+    }
     updateCalculatorValues('/', divideButton);
     
 
@@ -95,6 +98,9 @@ multiplyButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
+    if (currentOperation === '' && doAnotherOperation) {
+        currentOperation = "*";
+    }
     updateCalculatorValues('*', multiplyButton);
     // changeButtonClicked(multiplyButton);
 })
@@ -103,12 +109,18 @@ addButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
     }
+    if (currentOperation === '' && doAnotherOperation) {
+        currentOperation = '+';
+    }
     updateCalculatorValues("+", addButton);
 })
 
 subtractButton.addEventListener("click", () => {
     if (calculatorDisplay.value === '' && number2 === '') {
         return alert('please enter a value');
+    }
+    if (currentOperation === '' && doAnotherOperation) {
+        currentOperation = "-";
     }
     updateCalculatorValues('-', subtractButton);
 })
