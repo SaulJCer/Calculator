@@ -2,7 +2,7 @@
     border: 2px solid;
 }
 
-.calculatorButtons {
+.calculatorButtons  {
     background-color: lightgray;
     width: 5vh;
     height: 5vh;
@@ -17,3 +17,19 @@
     /* text-align: center; */
 }
 
+.operationButtons {
+    display: flex;
+    flex-direction: column;
+}
+.inputNumberButtons {
+    display: flex;
+    flex-direction: column;
+}
+
+.btns7-9, .btns4-6, .btns1-3, .btns0DecimalPostiveNegative {
+    display: flex;
+}
+
+.calculatorButtonsContainer {
+    display: flex;
+}

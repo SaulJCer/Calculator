@@ -12,29 +12,46 @@
         <div>
             <input type="text" name="" id="calculatorDisplay">
         </div>
-        <div class="operationButtons">
-            <button id="divideBtn" class="calculatorButtons">&divide</button>
-            <button id="multiplyBtn" class="calculatorButtons">X</button>
-            <button id="subtractBtn" class="calculatorButtons">-</button>
-            <button id="addBtn" class="calculatorButtons">+</button>
-            <button id="resultBtn" class="calculatorButtons">=</button>
-            
-        </div>
-        <div class="inputNumberButtons">
-            <button id="number0">0</button>
-            <button id="number1">1</button>
-            <button id="number2">2</button>
-            <button id="number3">3</button>
-            <button id="number4">4</button>
-            <button id="number5">5</button>
-            <button id="number6">6</button>
-            <button id="number7">7</button>
-            <button id="number8">8</button>
-            <button id="number9">9</button>
-        </div>
-        <div>
-            <button id="clearButton">Clear</button>
-        </div>
+
+        <div class="calculatorButtonsContainer">
+            <div class="inputNumberButtons">
+                <div class="btns7-9">
+                    <button id="number7">7</button>
+                    <button id="number8">8</button>
+                    <button id="number9">9</button>
+                </div>
+                <div class="btns4-6">
+                    <button id="number4">4</button>
+                    <button id="number5">5</button>
+                    <button id="number6">6</button>
+                </div>
+                <div class="btns1-3">
+                    <button id="number1">1</button>
+                    <button id="number2">2</button>
+                    <button id="number3">3</button>
+                </div>
+                <div class="btns0DecimalPostiveNegative">
+                    <button id="number0">0</button>
+                    <button id="decimalPointButton">.</button>
+                    <button id="negativePostiveButton">+/-</button>
+                </div>
+
+
+
+            </div>
+            <div class="operationButtons">
+                <button id="divideBtn" class="calculatorButtons">&divide</button>
+                <button id="multiplyBtn" class="calculatorButtons">x</button>
+                <button id="subtractBtn" class="calculatorButtons">-</button>
+                <button id="addBtn" class="calculatorButtons">+</button>
+                <button id="resultBtn" class="calculatorButtons">=</button>
+                
+            </div>
+
+            <div>
+                <button id="clearButton">Clear</button>
+            </div>
+            </div>
     </div>
     <div id="previousOperations"></div>
 
