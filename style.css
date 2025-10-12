@@ -4,16 +4,18 @@
 
 .calculatorButtons  {
     background-color: lightgray;
-    width: 5vh;
-    height: 5vh;
-    font-size: 3vh;
+    width: 2.5vh;
+    height: 2.5vh;
+    font-size: 1.8vh;
 }
 .calculatorContainer {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
     width: 100vw;
+    justify-content:;
     /* text-align: center; */
 }
 
@@ -28,8 +30,11 @@
 
 .btns7-9, .btns4-6, .btns1-3, .btns0DecimalPostiveNegative {
     display: flex;
+    /* height: 1.75vh;
+    width: 1.75vw; */
 }
 
 .calculatorButtonsContainer {
     display: flex;
 }
+
