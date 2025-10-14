@@ -12,6 +12,7 @@ let currentOperation = '';
 let lastOperation; // this is for the case when they press the equal button again after entering a number
 
 let didUserInputANumber = true;
+let acceptNewInput = false;
 
 
 // Think about using and array that will have set places for
