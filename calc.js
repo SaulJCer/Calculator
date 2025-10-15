@@ -30,6 +30,7 @@ const multiplyButton = document.querySelector("#multiplyBtn");
 const subtractButton = document.querySelector("#subtractBtn");
 const addButton = document.querySelector("#addBtn");
 const resultButton = document.querySelector('#resultBtn');
+const negativePostiveButton = document.querySelector('#negativePostiveButton');
 const allButtons = [divideButton, multiplyButton, subtractButton, addButton, resultButton];
 
 const clearButton = document.querySelector('#clearButton');
@@ -47,6 +48,8 @@ const number7Button = document.querySelector('#number7');
 const number8Button = document.querySelector('#number8');
 const number9Button = document.querySelector('#number9');
 
+
+// Number Buttons event listners
 number0Button.addEventListener('click', () => {
     if (parseInt(calculatorDisplay.value) === number1) {
         calculatorDisplay.value = '';
@@ -128,7 +131,7 @@ number9Button.addEventListener('click', () => {
     didUserInputANumber = false;
 })
 
-
+// Number Buttons event listners //
 
 
 
@@ -136,7 +139,7 @@ number9Button.addEventListener('click', () => {
 let currentButtonClicked = resultButton;
 // button event listners
 
-;
+
 
 calculatorDisplay.addEventListener('input', () => {
     didUserInputANumber = false;
@@ -180,6 +183,9 @@ function changeButtonClicked(clickedButton) {
     currentButtonClicked = clickedButton;
 }
 
+
+
+// operation buttons event listners
 
 
 divideButton.addEventListener("click", () => {
@@ -258,7 +264,18 @@ clearButton.addEventListener("click", () => {
 
 })
 
+let valuePlaceHolder;
 
+negativePostiveButton.addEventListener("click", () => {
+    if(calculatorDisplay.value[0] === '-') {
+        valuePlaceHolder = calculatorDisplay.value.replace("-","");
+        return calculatorDisplay.value = valuePlaceHolder;
+    }
+        calculatorDisplay.value = '-' + calculatorDisplay.value;
+})
+
+
+// operation buttons event listners
 
 // event listners for user inputs
 // operatorOption.addEventListener("change", () => {
