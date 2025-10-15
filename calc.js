@@ -48,8 +48,8 @@ const number8Button = document.querySelector('#number8');
 const number9Button = document.querySelector('#number9');
 
 number0Button.addEventListener('click', () => {
-    if (calculatorDisplay === number1) {
-        calculatorDisplay = '';
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
     }
     
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}0`);
@@ -57,8 +57,8 @@ number0Button.addEventListener('click', () => {
 
 })
 number1Button.addEventListener('click', () => {
-    if (calculatorDisplay === number1) {
-        calculatorDisplay = '';
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
     }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}1`);
     didUserInputANumber = false;
@@ -67,39 +67,63 @@ number1Button.addEventListener('click', () => {
 
 
 number2Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}2`);
     didUserInputANumber = false;
 })
 
 number3Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}3`);
     didUserInputANumber = false;
 })
 
 number4Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}4`);
     didUserInputANumber = false;
 })
 
 number5Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}5`);
     didUserInputANumber = false;
 })
 
 number6Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}6`);
     didUserInputANumber = false;
 })
 number7Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}7`);
     didUserInputANumber = false;
 })
 number8Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}8`);
     didUserInputANumber = false;
 })
 
 number9Button.addEventListener('click', () => {
+    if (parseInt(calculatorDisplay.value) === number1) {
+        calculatorDisplay.value = '';
+    }
     calculatorDisplay.value = parseInt(`${calculatorDisplay.value}9`);
     didUserInputANumber = false;
 })
