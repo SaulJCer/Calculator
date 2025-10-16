@@ -49,9 +49,13 @@ const number8Button = document.querySelector('#number8');
 const number9Button = document.querySelector('#number9');
 
 
+
+let currentDisplayValue;
 // Number Buttons event listners
 number0Button.addEventListener('click', () => {
-    if (parseInt(calculatorDisplay.value) === number1) {
+    currentDisplayValue = (parseInt(calculatorDisplay.value));
+    
+    if (currentDisplayValue === number1) {
         calculatorDisplay.value = '';
     }
     

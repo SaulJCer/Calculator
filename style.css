@@ -40,3 +40,7 @@
     display: flex;
 }
 
+#clearButton {
+    width: 70px;
+}
+
