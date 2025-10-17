@@ -167,7 +167,7 @@ function updateCalculatorValues (operationClicked, operationButton) {
         number2 = calculatorDisplay.value;
         console.log(`${number1} ${currentOperation} ${number2}`)
         number1 = doOperation(currentOperation, number1, number2);
-        calculatorDisplay.value = number1; 
+        calculatorDisplay.value = number1.toFixed(3); 
         currentOperation = operationClicked;
         console.log(currentOperation);
     }
