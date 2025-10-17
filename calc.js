@@ -260,12 +260,14 @@ clearButton.addEventListener("click", () => {
     currentOperation = '';
     lastOperation = "";
     didUserInputANumber = true;
-    // doAnotherOperation = false;
+    acceptNewInput = false;
+
+    doAnotherOperation = false;
     calculatorDisplay.value = '';
     for (button in allButtons) {
         allButtons[button].style.backgroundColor = "lightgrey";
     }
-
+   
 })
 
 let valuePlaceHolder;
