@@ -165,6 +165,15 @@ function updateCalculatorValues (operationClicked, operationButton) {
 //    currentOperation = operationClicked;
    if (doAnotherOperation) {
         number2 = calculatorDisplay.value;
+        console.log(number2);
+        console.log(currentOperation);
+        if (((parseInt(number2)) === 0) && currentOperation === '/'){
+            calculatorDisplay.value = '';
+            number2 = '';
+             didUserInputANumber = true;
+            return alert("THE MATH OVERLOARDS SAY DO NOT DIVIDE BY ZERO, try a diffrent number")
+            
+        }
         console.log(`${number1} ${currentOperation} ${number2}`)
         number1 = doOperation(currentOperation, number1, number2);
         calculatorDisplay.value = number1.toFixed(3); 
