@@ -34,7 +34,7 @@ const negativePostiveButton = document.querySelector('#negativePostiveButton');
 const allButtons = [divideButton, multiplyButton, subtractButton, addButton, resultButton];
 
 const clearButton = document.querySelector('#clearButton');
-
+const backSpaceButton = document.querySelector("#backSpaceButton");
 
 // number buttons
 const number0Button = document.querySelector('#number0');
@@ -52,6 +52,7 @@ const number9Button = document.querySelector('#number9');
 
 let currentDisplayValue;
 // Number Buttons event listners
+
 number0Button.addEventListener('click', () => {
     currentDisplayValue = (parseInt(calculatorDisplay.value));
     
@@ -142,6 +143,7 @@ number9Button.addEventListener('click', () => {
 // using result button is a place holder, so when it changes when it refernces currentButtonClicked it will ot give and error.;
 let currentButtonClicked = resultButton;
 // button event listners
+
 
 
 
@@ -289,6 +291,11 @@ negativePostiveButton.addEventListener("click", () => {
         calculatorDisplay.value = '-' + calculatorDisplay.value;
 })
 
+
+backSpaceButton.addEventListener("click", () => {
+    tempString = calculatorDisplay.value.slice(0, -1);
+    calculatorDisplay.value = tempString;
+})
 
 // operation buttons event listners
 
