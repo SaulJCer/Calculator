@@ -35,6 +35,7 @@ const allButtons = [divideButton, multiplyButton, subtractButton, addButton, res
 
 const clearButton = document.querySelector('#clearButton');
 const backSpaceButton = document.querySelector("#backSpaceButton");
+const decimalPointButton = document.querySelector("#decimalPointButton");
 
 // number buttons
 const number0Button = document.querySelector('#number0');
@@ -288,13 +289,20 @@ negativePostiveButton.addEventListener("click", () => {
         valuePlaceHolder = calculatorDisplay.value.replace("-","");
         return calculatorDisplay.value = valuePlaceHolder;
     }
-        calculatorDisplay.value = '-' + calculatorDisplay.value;
+    calculatorDisplay.value = '-' + calculatorDisplay.value;
 })
 
 
 backSpaceButton.addEventListener("click", () => {
     tempString = calculatorDisplay.value.slice(0, -1);
     calculatorDisplay.value = tempString;
+})
+
+decimalPointButton.addEventListener("click", () => {
+    if (calculatorDisplay.value.includes(".")) {
+        return;
+    }
+    calculatorDisplay.value = calculatorDisplay.value + '.'
 })
 
 // operation buttons event listners
