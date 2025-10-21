@@ -150,13 +150,15 @@ let currentButtonClicked = resultButton;
 
 calculatorDisplay.addEventListener('input', () => {
     didUserInputANumber = false;
-    //  console.log('event activated')
+     console.log('event activated')
 })
 
 calculatorDisplay.addEventListener('click', () => {
     // clears display so user can put next value 
-    calculatorDisplay.value = '';
-   
+    if (number1 === calculatorDisplay.value){
+        calculatorDisplay.value = '';
+    }
+    
 })
 
 function updateCalculatorValues (operationClicked, operationButton) {
@@ -294,6 +296,7 @@ negativePostiveButton.addEventListener("click", () => {
 
 
 backSpaceButton.addEventListener("click", () => {
+    console.log('backspace clicked');
     tempString = calculatorDisplay.value.slice(0, -1);
     calculatorDisplay.value = tempString;
 })
@@ -302,7 +305,7 @@ decimalPointButton.addEventListener("click", () => {
     if (calculatorDisplay.value.includes(".")) {
         return;
     }
-    calculatorDisplay.value = calculatorDisplay.value + '.'
+    calculatorDisplay.value = calculatorDisplay.value + '.';
 })
 
 // operation buttons event listners
