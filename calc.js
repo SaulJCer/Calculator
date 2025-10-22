@@ -364,3 +364,43 @@ function doOperation(operator, num1, num2) {
 };
 
 // Calculator Functions
+
+
+// keyboard support
+document.addEventListener("keydown", function(event) {
+  switch(event.key) {
+    case "0":
+      calculatorDisplay.value = calculatorDisplay.value + 0;
+      break;
+    case "1":
+      calculatorDisplay.value = calculatorDisplay.value + 1;
+      break;
+    case "2":
+      calculatorDisplay.value = calculatorDisplay.value + 2;
+      break;
+    case "3":
+      calculatorDisplay.value = calculatorDisplay.value + 3;
+      break;
+    case "4":
+      calculatorDisplay.value = calculatorDisplay.value + 4;
+      break;
+    case "5":
+      calculatorDisplay.value = calculatorDisplay.value + 5;
+      break;
+    case "5":
+      calculatorDisplay.value = calculatorDisplay.value + 5;
+      break;
+    case "6":
+      calculatorDisplay.value = calculatorDisplay.value + 6;
+      break;
+    case "7":
+      calculatorDisplay.value = calculatorDisplay.value + 7;
+      break;
+    case "8":
+      calculatorDisplay.value = calculatorDisplay.value + 8;
+      break;
+    case "9":
+      calculatorDisplay.value = calculatorDisplay.value + 9;
+      break;
+  }
+});
