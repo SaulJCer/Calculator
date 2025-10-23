@@ -402,5 +402,42 @@ document.addEventListener("keydown", function(event) {
     case "9":
       calculatorDisplay.value = calculatorDisplay.value + 9;
       break;
+      // operations
+    case "/":
+        if (calculatorDisplay.value === '' && number2 === '') {
+        return alert('please enter a value');
+        }
+        if (currentOperation === '' && doAnotherOperation) {
+            currentOperation = '/';
+        }
+        updateCalculatorValues('/', divideButton);
+      break;
+    case "*":
+        if (calculatorDisplay.value === '' && number2 === '') {
+        return alert('please enter a value');
+        }
+        if (currentOperation === '' && doAnotherOperation) {
+            currentOperation = "*";
+        }
+        updateCalculatorValues('*', multiplyButton);
+      break;
+    case "-":
+        if (calculatorDisplay.value === '' && number2 === '') {
+            return alert('please enter a value');
+        }
+        if (currentOperation === '' && doAnotherOperation) {
+            currentOperation = "-";
+        }
+        updateCalculatorValues('-', subtractButton);
+      break;
+    case "+":
+        if (calculatorDisplay.value === '' && number2 === '') {
+        return alert('please enter a value');
+        }
+        if (currentOperation === '' && doAnotherOperation) {
+            currentOperation = '+';
+        }
+        updateCalculatorValues("+", addButton);
+      break;
   }
 });
