@@ -439,5 +439,21 @@ document.addEventListener("keydown", function(event) {
         }
         updateCalculatorValues("+", addButton);
       break;
-  }
+    case "=": 
+        if (currentOperation === '') {
+        currentOperation = lastOperation;
+        }
+        if (calculatorDisplay.value === '') {
+        return alert('please enter a value');
+        }
+        if( (number1 === "") || (number2 === "") && (calculatorDisplay.value === '') || (currentOperation === '') ) {
+        return alert('Make sure to add numbers for the operation');
+        }
+        updateCalculatorValues(currentOperation, resultButton);
+        lastOperation = currentOperation;
+        didUserInputANumber = false;
+        currentOperation = '';
+        doAnotherOperation = true;
+        number2 = "";
+    }
 });
