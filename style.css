@@ -5,9 +5,11 @@
 }
 
 .calculatorButtons  {
-    background-color: lightgray;
-    width: 2.5vh;
+    background-color: grey;
+    width: 3.5vh;
+    min-width: 2.75vh;
     height: 2.5vh;
+    min-height: 2.0vh;
     font-size: 1.8vh;
 }
 .calculatorContainer {
@@ -24,6 +26,7 @@
 .operationButtons {
     display: flex;
     flex-direction: column;
+    c
 }
 .inputNumberButtons {
     display: flex;
