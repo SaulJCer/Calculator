@@ -455,5 +455,12 @@ document.addEventListener("keydown", function(event) {
         currentOperation = '';
         doAnotherOperation = true;
         number2 = "";
+    case ".":
+            if (calculatorDisplay.value.includes(".")) {
+        return;
+        }
+        calculatorDisplay.value = calculatorDisplay.value + '.';
     }
+   
+
 });
